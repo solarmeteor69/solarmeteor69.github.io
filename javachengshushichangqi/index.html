@@ -1,0 +1,990 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Java成熟_Java成熟技术生态与工程实践_Java成熟框架与团队选型</title>
+<meta name="description" content="深度解析Java成熟技术生态：从成熟框架选型、工程化实践到性能调优与团队协作，帮助开发者与企业判断Java技术栈的成熟度与落地路径。">
+<meta name="keywords" content="Java成熟,Java成熟框架,Java成熟技术生态,Java工程实践,Java性能调优">
+<meta name="theme-color" content="#0f3d5c">
+<link rel="canonical" href="https://www.example-java.com/">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "Java成熟",
+  "url": "https://www.example-java.com/",
+  "description": "解析Java成熟技术生态与工程实践的品牌官网",
+  "inLanguage": "zh-CN",
+  "publisher": {
+    "@type": "Organization",
+    "name": "Java成熟技术观察",
+    "foundingDate": "2018",
+    "areaServed": "中国"
+  }
+}
+</script>
+<style>
+:root{
+  --brand:#0f3d5c;
+  --brand-2:#0e7490;
+  --accent:#e8a33d;
+  --accent-soft:#fdf1dc;
+  --ink:#16222e;
+  --ink-2:#3c4e5e;
+  --muted:#6b7f8f;
+  --line:#d9e3ea;
+  --bg:#f4f8fa;
+  --card:#ffffff;
+  --good:#1f9d6a;
+  --radius:14px;
+  --shadow:0 6px 24px rgba(15,61,92,.08);
+  --shadow-hover:0 14px 34px rgba(15,61,92,.16);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color:var(--ink);background:var(--bg);line-height:1.75;font-size:16px;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--brand-2);text-decoration:none}
+a:hover{text-decoration:underline}
+.container{width:min(1160px,92%);margin:0 auto}
+
+/* Header */
+header.site{
+  position:sticky;top:0;z-index:60;background:rgba(255,255,255,.96);
+  backdrop-filter:saturate(160%) blur(8px);
+  border-bottom:1px solid var(--line);
+}
+.nav-wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.7rem 0}
+.logo{display:flex;align-items:center;gap:.55rem;font-weight:800;font-size:1.22rem;color:var(--brand);letter-spacing:.5px}
+.logo .mark{
+  width:34px;height:34px;border-radius:9px;display:grid;place-items:center;
+  background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#fff;font-size:.95rem;font-weight:800;
+}
+nav.main ul{display:flex;gap:.35rem;list-style:none;flex-wrap:wrap}
+nav.main a{
+  display:inline-block;padding:.42rem .72rem;border-radius:8px;color:var(--ink-2);
+  font-size:.94rem;font-weight:600;transition:.2s;
+}
+nav.main a:hover,nav.main a:focus-visible{background:var(--accent-soft);color:var(--brand);text-decoration:none}
+.nav-actions{display:flex;align-items:center;gap:.5rem}
+.btn{
+  border:1px solid transparent;border-radius:9px;padding:.5rem .95rem;font-size:.92rem;
+  font-weight:700;cursor:pointer;font-family:inherit;transition:.2s;background:none;color:inherit;
+}
+.btn-primary{background:var(--brand);color:#fff}
+.btn-primary:hover{background:#0c2f47;box-shadow:var(--shadow)}
+.btn-ghost{border-color:var(--line);background:#fff;color:var(--brand)}
+.btn-ghost:hover{border-color:var(--brand-2);color:var(--brand-2)}
+.menu-toggle{display:none;background:#fff;border:1px solid var(--line);border-radius:9px;padding:.45rem .7rem;font-size:1.15rem;cursor:pointer;color:var(--brand)}
+:focus-visible{outline:3px solid rgba(232,163,61,.7);outline-offset:2px}
+
+/* Hero */
+.hero{
+  position:relative;color:#fff;overflow:hidden;
+  background:
+    radial-gradient(1100px 460px at 82% -10%,rgba(232,163,61,.32),transparent 62%),
+    linear-gradient(140deg,#0f3d5c 0%,#12557a 52%,#0e7490 100%);
+}
+.hero::after{
+  content:"";position:absolute;inset:0;
+  background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);
+  background-size:52px 52px;opacity:.5;pointer-events:none;
+}
+.hero-inner{position:relative;z-index:2;display:grid;grid-template-columns:1.08fr .92fr;gap:2.4rem;align-items:center;padding:4.4rem 0 4.8rem}
+.hero .eyebrow{
+  display:inline-flex;align-items:center;gap:.5rem;background:rgba(255,255,255,.13);
+  border:1px solid rgba(255,255,255,.25);padding:.34rem .85rem;border-radius:999px;
+  font-size:.83rem;letter-spacing:.6px;margin-bottom:1.1rem;
+}
+.hero h1{font-size:clamp(1.85rem,4.4vw,3rem);line-height:1.26;letter-spacing:.5px;margin-bottom:1rem}
+.hero h1 span{color:#ffd79a}
+.hero p.lead{color:rgba(255,255,255,.88);font-size:1.02rem;max-width:36rem;margin-bottom:1.6rem}
+.hero-cta{display:flex;gap:.7rem;flex-wrap:wrap}
+.hero-cta .btn-primary{background:var(--accent);color:#231a08}
+.hero-cta .btn-primary:hover{background:#f3b454}
+.hero-cta .btn-ghost{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.45);color:#fff}
+.hero-cta .btn-ghost:hover{background:rgba(255,255,255,.2);color:#fff}
+.hero-figure{
+  background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22);
+  border-radius:18px;padding:1.1rem;box-shadow:0 24px 50px rgba(0,0,0,.24);
+}
+.hero-figure img{border-radius:12px;aspect-ratio:16/11;object-fit:cover;width:100%}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem;margin-top:1.3rem;list-style:none}
+.metrics li{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:11px;padding:.7rem .6rem;text-align:center}
+.metrics b{display:block;font-size:1.28rem;color:#ffd79a;line-height:1.3}
+.metrics small{color:rgba(255,255,255,.82);font-size:.78rem}
+
+/* Sections */
+section{padding:4rem 0}
+section:nth-child(even){background:#fff}
+.sec-head{max-width:760px;margin-bottom:2.2rem}
+.sec-head .kicker{color:var(--brand-2);font-weight:800;font-size:.84rem;letter-spacing:2px;display:block;margin-bottom:.5rem}
+.sec-head h2{font-size:clamp(1.45rem,2.8vw,2rem);line-height:1.35;color:var(--brand);margin-bottom:.7rem}
+.sec-head p{color:var(--ink-2)}
+
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:1.3rem}
+.grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:1.6rem}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.5rem;box-shadow:var(--shadow);transition:transform .25s,box-shadow .25s,border-color .25s;
+}
+.card:hover{transform:translateY(-5px);box-shadow:var(--shadow-hover);border-color:#bfd6e2}
+.card h3{font-size:1.12rem;color:var(--brand);margin-bottom:.55rem}
+.card p{color:var(--ink-2);font-size:.95rem}
+.card .tagline{display:inline-block;font-size:.76rem;font-weight:800;color:#0b5c6b;background:#e2f4f6;border-radius:6px;padding:.16rem .55rem;margin-bottom:.7rem;letter-spacing:.5px}
+.icon-badge{
+  width:44px;height:44px;border-radius:11px;display:grid;place-items:center;margin-bottom:.85rem;
+  background:linear-gradient(135deg,#e2f4f6,#fdf1dc);color:var(--brand);font-weight:800;font-size:1.05rem;
+}
+
+/* Maturity table */
+.table-wrap{overflow-x:auto;border-radius:var(--radius);border:1px solid var(--line);background:#fff;box-shadow:var(--shadow)}
+table{width:100%;border-collapse:collapse;min-width:640px;font-size:.93rem}
+thead th{background:var(--brand);color:#fff;text-align:left;padding:.85rem 1rem;font-weight:700;font-size:.88rem;letter-spacing:.5px}
+tbody td{padding:.8rem 1rem;border-top:1px solid var(--line);color:var(--ink-2)}
+tbody tr:nth-child(even){background:#f8fbfc}
+.pill{display:inline-block;padding:.14rem .6rem;border-radius:999px;font-size:.78rem;font-weight:800}
+.pill.a{background:#e3f6ec;color:#13764e}
+.pill.b{background:#e2f4f6;color:#0b6272}
+.pill.c{background:#fdf1dc;color:#8a5a10}
+
+/* Filter */
+.filter-bar{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.4rem}
+.chip{
+  border:1px solid var(--line);background:#fff;border-radius:999px;padding:.4rem .95rem;
+  font-size:.87rem;font-weight:700;color:var(--ink-2);cursor:pointer;font-family:inherit;transition:.2s;
+}
+.chip:hover{border-color:var(--brand-2);color:var(--brand-2)}
+.chip[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff}
+.search-row{display:flex;gap:.6rem;margin-bottom:1.2rem;flex-wrap:wrap}
+.search-row input{
+  flex:1 1 240px;padding:.62rem .9rem;border:1px solid var(--line);border-radius:10px;
+  font-size:.95rem;font-family:inherit;background:#fff;color:var(--ink);
+}
+.search-row input:focus{border-color:var(--brand-2);outline:none;box-shadow:0 0 0 3px rgba(14,116,144,.16)}
+.result-note{font-size:.88rem;color:var(--muted);margin-bottom:1rem}
+.empty{display:none;padding:1.6rem;text-align:center;color:var(--muted);background:#fff;border:1px dashed var(--line);border-radius:var(--radius)}
+
+.scene-card.feature{grid-column:span 2}
+.scene-card .meta{display:flex;gap:.9rem;flex-wrap:wrap;font-size:.82rem;color:var(--muted);margin-top:.9rem;border-top:1px dashed var(--line);padding-top:.7rem}
+
+/* Insight / split */
+.split{display:grid;grid-template-columns:.95fr 1.05fr;gap:2rem;align-items:center}
+.split figure{border-radius:16px;overflow:hidden;box-shadow:var(--shadow);border:1px solid var(--line)}
+.split figure img{aspect-ratio:4/3;object-fit:cover;width:100%;transition:transform .5s}
+.split figure:hover img{transform:scale(1.04)}
+.split h2{font-size:clamp(1.4rem,2.6vw,1.9rem);color:var(--brand);margin-bottom:.8rem}
+.split p{color:var(--ink-2);margin-bottom:.9rem}
+.checklist{list-style:none;display:grid;gap:.6rem}
+.checklist li{position:relative;padding-left:1.7rem;color:var(--ink-2);font-size:.95rem}
+.checklist li::before{
+  content:"✓";position:absolute;left:0;top:0;width:1.2rem;height:1.2rem;border-radius:50%;
+  background:#e3f6ec;color:var(--good);font-size:.78rem;font-weight:800;display:grid;place-items:center;line-height:1;margin-top:.22rem;
+}
+
+/* Timeline */
+.timeline{position:relative;margin-left:.4rem;padding-left:1.6rem;border-left:2px solid #cfe0ea;display:grid;gap:1.6rem}
+.timeline .item{position:relative}
+.timeline .item::before{
+  content:"";position:absolute;left:-2.08rem;top:.35rem;width:14px;height:14px;border-radius:50%;
+  background:#fff;border:3px solid var(--brand-2);
+}
+.timeline h3{font-size:1.06rem;color:var(--brand);margin-bottom:.3rem}
+.timeline .when{font-size:.8rem;font-weight:800;color:var(--accent);letter-spacing:.8px}
+.timeline p{color:var(--ink-2);font-size:.94rem}
+
+/* FAQ */
+.faq{display:grid;gap:.7rem}
+details.faq-item{background:#fff;border:1px solid var(--line);border-radius:12px;padding:.2rem 1.1rem;transition:.2s}
+details.faq-item[open]{border-color:#bfd6e2;box-shadow:var(--shadow)}
+details.faq-item:hover{border-color:#bfd6e2}
+summary{cursor:pointer;font-weight:700;color:var(--brand);padding:.85rem 0;list-style:none;display:flex;justify-content:space-between;gap:1rem;align-items:center;font-size:.98rem}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:1.25rem;color:var(--brand-2);font-weight:700;transition:transform .2s;flex-shrink:0}
+details[open] summary::after{transform:rotate(45deg)}
+details.faq-item p{color:var(--ink-2);font-size:.94rem;padding-bottom:1rem}
+
+/* Actions */
+.action-row{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1.1rem}
+.act{
+  display:inline-flex;align-items:center;gap:.4rem;border:1px solid var(--line);background:#fff;
+  border-radius:999px;padding:.42rem .95rem;font-size:.88rem;font-weight:700;color:var(--ink-2);
+  cursor:pointer;font-family:inherit;transition:.2s;
+}
+.act:hover{border-color:var(--brand-2);color:var(--brand-2);background:#f4fbfc}
+.act[data-on="true"]{background:var(--accent-soft);border-color:var(--accent);color:#8a5a10}
+.act.like[data-on="true"]{background:#fdeaea;border-color:#e06a6a;color:#b22e2e}
+
+/* CTA band */
+.cta-band{
+  background:linear-gradient(120deg,#0f3d5c,#0e7490);color:#fff;border-radius:18px;
+  padding:2.6rem 2rem;display:grid;grid-template-columns:1.3fr .7fr;gap:1.8rem;align-items:center;
+  box-shadow:0 18px 42px rgba(15,61,92,.24);
+}
+.cta-band h2{font-size:clamp(1.35rem,2.6vw,1.85rem);margin-bottom:.6rem}
+.cta-band p{color:rgba(255,255,255,.86);font-size:.96rem}
+.cta-band .btn-primary{background:var(--accent);color:#231a08;justify-self:end}
+.cta-band .btn-primary:hover{background:#f3b454}
+
+/* Footer */
+footer.site{background:#0d2838;color:#c6d8e2;padding:3.2rem 0 1.6rem;margin-top:0}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.1fr;gap:2rem}
+footer.site h3{color:#fff;font-size:1rem;margin-bottom:.8rem;letter-spacing:.5px}
+footer.site p,footer.site li,footer.site a{font-size:.9rem;color:#a9c1cf}
+footer.site ul{list-style:none;display:grid;gap:.45rem}
+footer.site a:hover{color:var(--accent);text-decoration:none}
+.foot-bottom{border-top:1px solid #1e4256;margin-top:2.2rem;padding-top:1.2rem;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;font-size:.82rem;color:#8fa9b8}
+.social{display:flex;gap:.5rem;margin-top:.9rem}
+.social button{
+  width:36px;height:36px;border-radius:9px;border:1px solid #25506a;background:#123246;color:#a9c1cf;
+  cursor:pointer;font-size:.82rem;font-weight:800;font-family:inherit;transition:.2s;
+}
+.social button:hover{background:var(--accent);color:#231a08;border-color:var(--accent)}
+
+/* Toast */
+.toast{
+  position:fixed;left:50%;bottom:26px;transform:translate(-50%,140%);
+  background:#16222e;color:#fff;padding:.7rem 1.2rem;border-radius:11px;font-size:.9rem;
+  box-shadow:0 12px 30px rgba(0,0,0,.3);z-index:200;transition:transform .32s ease;pointer-events:none;max-width:90vw;
+}
+.toast.show{transform:translate(-50%,0)}
+
+/* Back to top */
+#toTop{
+  position:fixed;right:20px;bottom:22px;width:46px;height:46px;border-radius:50%;
+  background:var(--brand);color:#fff;border:none;cursor:pointer;font-size:1.05rem;
+  box-shadow:0 10px 24px rgba(15,61,92,.35);opacity:0;visibility:hidden;transition:.25s;z-index:90;
+}
+#toTop.show{opacity:1;visibility:visible}
+#toTop:hover{background:var(--brand-2)}
+
+/* Modal */
+.modal-mask{
+  position:fixed;inset:0;background:rgba(10,28,40,.6);display:none;place-items:center;z-index:300;padding:1.2rem;
+}
+.modal-mask.show{display:grid}
+.modal{
+  background:#fff;border-radius:16px;max-width:520px;width:100%;padding:1.8rem;box-shadow:0 24px 60px rgba(0,0,0,.3);
+  max-height:88vh;overflow:auto;
+}
+.modal h3{color:var(--brand);margin-bottom:.7rem;font-size:1.2rem}
+.modal p{color:var(--ink-2);font-size:.94rem;margin-bottom:.8rem}
+.modal .close{float:right;border:none;background:#f1f5f8;color:var(--ink-2);width:32px;height:32px;border-radius:50%;cursor:pointer;font-size:1rem}
+.modal .close:hover{background:#e2ebf0}
+.modal label{display:block;font-size:.86rem;font-weight:700;color:var(--ink-2);margin:.7rem 0 .3rem}
+.modal input,.modal textarea{
+  width:100%;padding:.55rem .8rem;border:1px solid var(--line);border-radius:9px;font-family:inherit;font-size:.92rem;color:var(--ink);
+}
+.modal textarea{min-height:90px;resize:vertical}
+.modal input:focus,.modal textarea:focus{outline:none;border-color:var(--brand-2);box-shadow:0 0 0 3px rgba(14,116,144,.15)}
+
+/* Responsive */
+@media (max-width:1024px){
+  .hero-inner{grid-template-columns:1fr;padding:3.2rem 0 3.6rem}
+  .hero-figure{max-width:560px}
+  .grid-3{grid-template-columns:repeat(2,1fr)}
+  .scene-card.feature{grid-column:span 2}
+  .split{grid-template-columns:1fr;gap:1.6rem}
+  .cta-band{grid-template-columns:1fr;text-align:left}
+  .cta-band .btn-primary{justify-self:start}
+  .foot-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:768px){
+  body{font-size:15.5px}
+  .nav-wrap{position:relative}
+  .menu-toggle{display:inline-block}
+  nav.main{
+    display:none;position:absolute;top:100%;left:0;right:0;background:#fff;
+    border-bottom:1px solid var(--line);box-shadow:0 14px 26px rgba(15,61,92,.14);padding:.6rem .8rem 1rem;
+  }
+  nav.main.open{display:block}
+  nav.main ul{flex-direction:column;gap:.15rem}
+  nav.main a{display:block;padding:.62rem .8rem}
+  .nav-actions .btn-ghost{display:none}
+  section{padding:2.8rem 0}
+  .grid-3,.grid-2{grid-template-columns:1fr}
+  .scene-card.feature{grid-column:span 1}
+  .metrics{grid-template-columns:repeat(3,1fr);gap:.5rem}
+  .metrics b{font-size:1.05rem}
+  .foot-grid{grid-template-columns:1fr;gap:1.5rem}
+  .cta-band{padding:2rem 1.3rem}
+  #toTop{right:14px;bottom:16px;width:42px;height:42px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation-duration:.001ms!important;transition-duration:.001ms!important;scroll-behavior:auto!important}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="site">
+  <div class="container nav-wrap">
+    <a class="logo" href="#top" aria-label="Java成熟 首页">
+      <span class="mark" aria-hidden="true">J</span>
+      Java成熟
+    </a>
+    <nav class="main" id="mainNav" aria-label="主导航">
+      <ul>
+        <li><a href="#overview">生态概览</a></li>
+        <li><a href="#stack">成熟框架</a></li>
+        <li><a href="#practice">工程实践</a></li>
+        <li><a href="#timeline">演进脉络</a></li>
+        <li><a href="#cases">落地场景</a></li>
+        <li><a href="#faq">常见问答</a></li>
+      </ul>
+    </nav>
+    <div class="nav-actions">
+      <button class="btn btn-ghost" id="shareBtn" type="button">分享</button>
+      <button class="btn btn-primary" id="submitBtn" type="button">投稿</button>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="展开导航" aria-expanded="false" aria-controls="mainNav">☰</button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- Hero -->
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="container hero-inner">
+      <div>
+        <span class="eyebrow">JAVA成熟 · 技术生态与工程判断</span>
+        <h1 id="heroTitle">Java成熟，是<span>长期工程能力</span>沉淀出的确定性</h1>
+        <p class="lead">当业务进入稳定增长期，团队真正需要的不是更新的语法，而是可预测的交付节奏。我们从成熟框架、工程实践、性能底座与团队协作四个维度，梳理 Java成熟技术栈的真实边界与选择依据。</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#stack">查看成熟框架图谱</a>
+          <a class="btn btn-ghost" href="#practice">阅读工程实践</a>
+        </div>
+        <ul class="metrics">
+          <li><b>28+</b><small>长期维护框架</small></li>
+          <li><b>15</b><small>行业落地场景</small></li>
+          <li><b>0.9s</b><small>典型响应优化</small></li>
+        </ul>
+      </div>
+      <figure class="hero-figure">
+        <img src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=1000&q=70" alt="开发者在多屏工作环境中审阅Java成熟框架代码与工程架构图" loading="eager" width="1000" height="688">
+      </figure>
+    </div>
+  </section>
+
+  <!-- Overview -->
+  <section id="overview" aria-labelledby="overviewTitle">
+    <div class="container">
+      <div class="sec-head">
+        <span class="kicker">生态概览</span>
+        <h2 id="overviewTitle">什么叫 Java成熟：不是版本号，而是可交付的稳定度</h2>
+        <p>讨论 Java成熟，核心并不是追逐最新特性，而是判断一套技术组合能否在真实业务压力下，稳定地被人维护、被团队接续、被长期演进。成熟度由语言特性、类库生态、运行时表现、运维工具链与人才供给共同决定。</p>
+      </div>
+      <div class="grid-3">
+        <article class="card">
+          <div class="icon-badge" aria-hidden="true">语</div>
+          <h3>语言特性的稳定区</h3>
+          <p>从长期支持版本到主流语法，Java成熟的标志之一是特性被广泛验证。团队可以在虚拟线程、记录类、模式匹配等能力上做渐进引入，而不必承担早期版本的兼容风险。</p>
+        </article>
+        <article class="card">
+          <div class="icon-badge" aria-hidden="true">库</div>
+          <h3>框架生态的沉淀层</h3>
+          <p>成熟的 Java成熟框架通常拥有清晰的版本策略与社区治理。选择有长期维护承诺的依赖，等于把不确定性交给更有能力的维护者，团队只需专注业务本身。</p>
+        </article>
+        <article class="card">
+          <div class="icon-badge" aria-hidden="true">运</div>
+          <h3>运行时与可观测性</h3>
+          <p>Java成熟度也体现在运行时的可预测性：稳定的垃圾回收行为、完善的指标埋点、清晰的线程与内存模型，让问题定位从猜测变成可复现的排查路径。</p>
+        </article>
+        <article class="card">
+          <div class="icon-badge" aria-hidden="true">人</div>
+          <h3>人才与文档供给</h3>
+          <p>一个技术栈是否成熟，要看新人能否在两周内读懂项目。文档完备、命名统一、示例丰富，是 Java成熟团队最容易被低估的竞争力。</p>
+        </article>
+        <article class="card">
+          <div class="icon-badge" aria-hidden="true">治</div>
+          <h3>依赖治理与升级节奏</h3>
+          <p>成熟的工程体系会建立依赖清单、安全补丁通道与升级窗口。Java成熟的团队不追求一次性升级，而是让版本演进成为可计划、可回滚的日常动作。</p>
+        </article>
+        <article class="card">
+          <div class="icon-badge" aria-hidden="true">稳</div>
+          <h3>稳定性优先的取舍</h3>
+          <p>面对新框架的吸引力，Java成熟的选择标准往往很朴素：能否降低故障率、能否缩短交接成本、能否在两年后依然有人维护。答案清晰时，决策自然不纠结。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stack table -->
+  <section id="stack" aria-labelledby="stackTitle">
+    <div class="container">
+      <div class="sec-head">
+        <span class="kicker">成熟框架图谱</span>
+        <h2 id="stackTitle">Java成熟技术栈的分层判断与选型参考</h2>
+        <p>下表按能力层整理常见的 Java成熟框架与工具，并给出成熟度评级与适用场景。评级综合社区活跃度、维护周期、文档质量与团队上手成本，供技术负责人在立项评审时参考。</p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <caption class="sr-only" style="position:absolute;left:-9999px">Java成熟框架与工具的分层成熟度参考表</caption>
+          <thead>
+            <tr>
+              <th scope="col">能力层</th>
+              <th scope="col">代表性方案</th>
+              <th scope="col">成熟度</th>
+              <th scope="col">典型适用场景</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Web 与接口层</td>
+              <td>Spring MVC、JAX-RS 实现</td>
+              <td><span class="pill a">成熟稳定</span></td>
+              <td>企业级 REST 接口、后台管理平台</td>
+            </tr>
+            <tr>
+              <td>应用框架层</td>
+              <td>Spring Boot、Quarkus</td>
+              <td><span class="pill a">成熟稳定</span></td>
+              <td>微服务、模块化单体、快速交付项目</td>
+            </tr>
+            <tr>
+              <td>数据访问层</td>
+              <td>MyBatis、Spring Data JPA</td>
+              <td><span class="pill a">成熟稳定</span></td>
+              <td>复杂 SQL 编排、领域模型持久化</td>
+            </tr>
+            <tr>
+              <td>缓存与会话</td>
+              <td>Redis 客户端、Caffeine</td>
+              <td><span class="pill a">成熟稳定</span></td>
+              <td>热点数据、分布式会话、限流计数</td>
+            </tr>
+            <tr>
+              <td>消息与异步</td>
+              <td>Kafka 客户端、RabbitMQ 客户端</td>
+              <td><span class="pill b">广泛验证</span></td>
+              <td>事件驱动、削峰填谷、异步任务</td>
+            </tr>
+            <tr>
+              <td>构建与依赖</td>
+              <td>Maven、Gradle</td>
+              <td><span class="pill a">成熟稳定</span></td>
+              <td>多模块工程、依赖版本统一管理</td>
+            </tr>
+            <tr>
+              <td>测试与质量</td>
+              <td>JUnit、Testcontainers</td>
+              <td><span class="pill b">广泛验证</span></td>
+              <td>单元回归、集成环境一致性验证</td>
+            </tr>
+            <tr>
+              <td>可观测性</td>
+              <td>Micrometer、OpenTelemetry</td>
+              <td><span class="pill b">广泛验证</span></td>
+              <td>指标采集、链路追踪、容量评估</td>
+            </tr>
+            <tr>
+              <td>云原生运行时</td>
+              <td>GraalVM 原生镜像</td>
+              <td><span class="pill c">谨慎采纳</span></td>
+              <td>冷启动敏感场景，需评估构建成本</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="action-row">
+        <button class="act like" type="button" data-like="stack" aria-pressed="false">👍 <span>有帮助</span> <b class="count">126</b></button>
+        <button class="act" type="button" data-fav="stack" aria-pressed="false">☆ 收藏此表</button>
+        <button class="act" type="button" data-copy="stack">🔗 复制链接</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Practice split -->
+  <section id="practice" aria-labelledby="practiceTitle">
+    <div class="container split">
+      <figure>
+        <img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=900&q=70" alt="团队围坐在会议桌前讨论Java成熟工程实践与代码评审流程" loading="lazy" width="900" height="675">
+      </figure>
+      <div>
+        <span class="kicker" style="color:var(--brand-2);font-weight:800;font-size:.84rem;letter-spacing:2px;display:block;margin-bottom:.5rem">工程实践</span>
+        <h2 id="practiceTitle">让 Java成熟 落地为日常动作，而不是口号</h2>
+        <p>技术选型只是起点，成熟度最终体现在协作方式上。一个稳定的 Java成熟工程，通常把复杂度收拢到少数约定中：统一的分层结构、可读的异常处理、明确的日志边界、可重复的发布流程。</p>
+        <ul class="checklist">
+          <li>以模块边界隔离变化，避免业务代码渗透到基础设施层。</li>
+          <li>统一接口返回结构与错误码，减少前后端联调中的反复沟通。</li>
+          <li>把关键路径的日志、指标与追踪一次性埋好，排障不再靠猜。</li>
+          <li>用自动化测试覆盖核心规则，让重构拥有安全的余地。</li>
+          <li>建立依赖清单与升级窗口，让 Java成熟框架的演进有节奏。</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Timeline -->
+  <section id="timeline" aria-labelledby="timelineTitle">
+    <div class="container">
+      <div class="sec-head">
+        <span class="kicker">演进脉络</span>
+        <h2 id="timelineTitle">Java成熟度是怎样一步步被验证的</h2>
+        <p>成熟从来不是发布那天决定的，而是在持续交付、线上运行与团队更替中被反复确认。以下节点描述的是 Java成熟技术栈在真实组织中常见的演进节奏。</p>
+      </div>
+      <div class="timeline">
+        <div class="item">
+          <span class="when">阶段一 · 起步</span>
+          <h3>统一工程骨架，先解决一致性问题</h3>
+          <p>新项目从同一套脚手架出发，目录结构、依赖版本、构建命令保持一致。这个阶段的 Java成熟体现为减少个人风格差异，让任何人切换项目都能快速定位代码。</p>
+        </div>
+        <div class="item">
+          <span class="when">阶段二 · 稳定</span>
+          <h3>沉淀通用能力，把重复劳动收拢</h3>
+          <p>鉴权、分页、审计、幂等、限流等公共逻辑被抽成内部组件。成熟的标志是业务开发者不再重复实现基础设施能力，而是直接组合经过验证的模块。</p>
+        </div>
+        <div class="item">
+          <span class="when">阶段三 · 观测</span>
+          <h3>建立可观测体系，让问题可被提前发现</h3>
+          <p>关键指标、慢查询、线程池状态与外部依赖健康度被持续采集。Java成熟团队对线上问题的处理，从被动救火转向容量预警与趋势分析。</p>
+        </div>
+        <div class="item">
+          <span class="when">阶段四 · 演进</span>
+          <h3>小步升级，保持技术栈的可持续性</h3>
+          <p>版本升级进入固定窗口，配合兼容性测试与灰度发布。成熟不是冻结技术，而是让变化以可控成本发生，这正是 Java成熟框架长期价值所在。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Cases with filter + search -->
+  <section id="cases" aria-labelledby="casesTitle">
+    <div class="container">
+      <div class="sec-head">
+        <span class="kicker">落地场景</span>
+        <h2 id="casesTitle">Java成熟在不同业务场景中的选择差异</h2>
+        <p>同一套 Java成熟技术栈，在不同行业的侧重点并不相同。可以通过标签筛选或关键词搜索，快速定位与你当前业务形态接近的落地场景。</p>
+      </div>
+
+      <div class="search-row">
+        <label for="caseSearch" style="position:absolute;left:-9999px">搜索场景</label>
+        <input id="caseSearch" type="search" placeholder="搜索场景，例如：交易、报表、实时" autocomplete="off">
+        <button class="btn btn-ghost" type="button" id="resetCase">重置</button>
+      </div>
+
+      <div class="filter-bar" role="group" aria-label="场景标签筛选">
+        <button class="chip" type="button" data-tag="全部" aria-pressed="true">全部</button>
+        <button class="chip" type="button" data-tag="交易" aria-pressed="false">交易</button>
+        <button class="chip" type="button" data-tag="数据" aria-pressed="false">数据</button>
+        <button class="chip" type="button" data-tag="政务" aria-pressed="false">政务</button>
+        <button class="chip" type="button" data-tag="实时" aria-pressed="false">实时</button>
+      </div>
+
+      <p class="result-note" id="resultNote">共 5 个场景，当前显示全部。</p>
+
+      <div class="grid-3" id="caseGrid">
+        <article class="card scene-card" data-tags="交易 实时">
+          <span class="tagline">交易 · 高一致</span>
+          <h3>订单与支付核心链路</h3>
+          <p>交易系统对 Java成熟 的要求集中在事务边界与幂等设计。选择经过长期验证的持久层框架、明确的补偿策略与稳定的消息投递机制，让高并发下的资金一致性可被论证。</p>
+          <div class="meta"><span>关注点：事务一致性</span><span>成熟度：高</span></div>
+        </article>
+        <article class="card scene-card feature" data-tags="数据 政务">
+          <span class="tagline">数据 · 批处理</span>
+          <h3>政务数据归集与报表平台</h3>
+          <p>这类场景的数据规模大、规则变动频繁，Java成熟 的价值在于稳定的批处理框架与可审计的调度链路。统一的作业模板、失败重试与断点续跑能力，让数据口径变更不再牵动整个系统。团队通常会把校验规则、字段映射与导出模板做成可配置项，减少每次政策调整带来的代码改动，同时保留完整的操作留痕以满足审计要求。</p>
+          <div class="meta"><span>关注点：可审计</span><span>成熟度：高</span><span>周期：中长期</span></div>
+        </article>
+        <article class="card scene-card" data-tags="实时 数据">
+          <span class="tagline">实时 · 指标</span>
+          <h3>实时指标与风控看板</h3>
+          <p>实时链路依赖稳定的线程模型与背压策略。Java成熟 技术栈在这里体现为可预期的延迟表现，以及规范的指标埋点，让风控规则调整后能立刻被观测。</p>
+          <div class="meta"><span>关注点：低延迟</span><span>成熟度：中高</span></div>
+        </article>
+        <article class="card scene-card" data-tags="政务 交易">
+          <span class="tagline">政务 · 服务</span>
+          <h3>公共服务接口网关</h3>
+          <p>对外服务强调稳定与可追溯。Java成熟 的网关方案通常包含统一鉴权、限流、审计日志与灰度路由，接口变更需经过兼容性验证后再逐步放量。</p>
+          <div class="meta"><span>关注点：可追溯</span><span>成熟度：高</span></div>
+        </article>
+        <article class="card scene-card" data-tags="数据 实时">
+          <span class="tagline">数据 · 检索</span>
+          <h3>企业知识检索与文档服务</h3>
+          <p>文档解析、索引构建与检索服务对内存管理较敏感。采用稳定的连接池配置、分页策略与缓存分层，可以显著降低长尾请求对整体资源的挤占。</p>
+          <div class="meta"><span>关注点：资源可控</span><span>成熟度：中高</span></div>
+        </article>
+      </div>
+
+      <div class="empty" id="caseEmpty">没有匹配的场景，试试其他关键词或点击重置。</div>
+    </div>
+  </section>
+
+  <!-- Insight / opinion -->
+  <section id="insight" aria-labelledby="insightTitle">
+    <div class="container">
+      <div class="sec-head">
+        <span class="kicker">观点与点评</span>
+        <h2 id="insightTitle">关于 Java成熟 的几个务实判断</h2>
+        <p>在技术评审会上，关于 Java成熟 的争论往往集中在“要不要换”。下面几条判断标准，来自多个中型研发团队的实践共识，可作为讨论的起点。</p>
+      </div>
+      <div class="grid-2">
+        <article class="card">
+          <h3>先看维护成本，再看功能列表</h3>
+          <p>新框架的功能演示通常很亮眼，但 Java成熟 的评估应把未来两年的维护成本放在第一位。依赖数量、升级路径、社区响应速度与招聘难度，都是可以量化的指标。把这些指标列在立项文档里，讨论会理性很多。</p>
+        </article>
+        <article class="card">
+          <h3>成熟不等于保守</h3>
+          <p>Java成熟 并不意味着拒绝变化。恰恰相反，成熟的团队更擅长用小范围试点验证新技术，在隔离环境中评估收益，再决定是否推广。试点失败的成本被控制在可接受范围内，这本身就是成熟的表现。</p>
+        </article>
+        <article class="card">
+          <h3>文档质量是隐性基础设施</h3>
+          <p>一个被广泛使用的框架，如果团队内部没有沉淀清晰的接入规范，成熟度也会被打折。把框架用法、常见坑点与示例代码写进内部知识库，比引入更多工具更能提升交付效率。</p>
+        </article>
+        <article class="card">
+          <h3>把稳定性做成可度量的指标</h3>
+          <p>错误率、平均恢复时间、变更失败率与发布频率，是判断 Java成熟 是否真正发挥作用的四个观察点。当这些指标持续改善，技术选型的价值才被真正证明。</p>
+        </article>
+      </div>
+      <div class="action-row">
+        <button class="act like" type="button" data-like="insight" aria-pressed="false">👍 <span>认同</span> <b class="count">89</b></button>
+        <button class="act" type="button" data-fav="insight" aria-pressed="false">☆ 加入收藏</button>
+        <button class="act" type="button" data-copy="insight">🔗 复制链接</button>
+        <button class="act" type="button" id="reportBtn">⚑ 反馈</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" aria-labelledby="faqTitle">
+    <div class="container">
+      <div class="sec-head">
+        <span class="kicker">常见问答</span>
+        <h2 id="faqTitle">关于 Java成熟 的高频问题</h2>
+        <p>以下问题来自技术选型沟通与团队内部分享，回答尽量给出可执行的判断依据，而非笼统结论。</p>
+      </div>
+      <div class="faq">
+        <details class="faq-item">
+          <summary>如何判断一个 Java成熟框架是否值得长期依赖？</summary>
+          <p>可以观察三点：是否有明确的版本支持周期，是否有稳定的安全补丁发布节奏，以及是否能在社区中快速找到真实项目案例。若三点都满足，再评估团队现有的技能匹配度与迁移成本。</p>
+        </details>
+        <details class="faq-item">
+          <summary>Java成熟是否意味着应该避免使用新版本特性？</summary>
+          <p>不是。更稳妥的做法是把新特性限制在明确的模块内，并通过测试与灰度验证其表现。成熟团队的策略通常是先小范围使用，积累了运行数据后再推广，而不是一概拒绝。</p>
+        </details>
+        <details class="faq-item">
+          <summary>中小团队有必要搭建完整的可观测体系吗？</summary>
+          <p>可以先从关键路径的指标与错误日志做起，不必一次到位。Java成熟的实践是逐步补齐：先保证能定位问题，再追求提前预警，最后才考虑容量预测与成本优化。</p>
+        </details>
+        <details class="faq-item">
+          <summary>老系统升级到较新的长期支持版本，风险如何控制？</summary>
+          <p>建议分三步：先补齐自动化测试覆盖，建立回归基线；再在预发环境完成依赖兼容性验证；最后选择低峰期灰度发布，并保留快速回滚通道。每一步都有明确验收标准，升级就不再是赌博。</p>
+        </details>
+        <details class="faq-item">
+          <summary>Java成熟技术栈在云原生环境下需要注意什么？</summary>
+          <p>重点在启动时间、内存占用与配置管理。合理设置堆参数与容器限制，使用统一的配置中心，并让健康检查真实反映依赖状态，可以避免大量“容器活着但服务不可用”的隐性故障。</p>
+        </details>
+      </div>
+      <div class="action-row">
+        <button class="act" type="button" id="submitBtn2">✍ 补充问题</button>
+        <button class="act" type="button" data-copy="faq">🔗 复制问答链接</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section aria-label="订阅与联系">
+    <div class="container">
+      <div class="cta-band">
+        <div>
+          <h2>持续获取 Java成熟 的实践笔记</h2>
+          <p>我们定期整理成熟框架的升级要点、工程规范模板与线上问题复盘，帮助团队把技术选型转化为可复用的组织能力。</p>
+        </div>
+        <button class="btn btn-primary" type="button" id="subscribeBtn">订阅更新</button>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site">
+  <div class="container">
+    <div class="foot-grid">
+      <div>
+        <h3>Java成熟</h3>
+        <p>关注 Java成熟 技术生态、框架选型与工程实践，为研发团队提供可执行的判断参考。内容面向真实交付场景，强调稳定、可维护与可演进。</p>
+        <div class="social" aria-label="社交渠道">
+          <button type="button" data-share="wechat" aria-label="分享到微信">微</button>
+          <button type="button" data-share="weibo" aria-label="分享到微博">博</button>
+          <button type="button" data-share="link" aria-label="复制页面链接">链</button>
+        </div>
+      </div>
+      <div>
+        <h3>页面导航</h3>
+        <ul>
+          <li><a href="#overview">生态概览</a></li>
+          <li><a href="#stack">成熟框架</a></li>
+          <li><a href="#practice">工程实践</a></li>
+          <li><a href="#timeline">演进脉络</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>内容板块</h3>
+        <ul>
+          <li><a href="#cases">落地场景</a></li>
+          <li><a href="#insight">观点点评</a></li>
+          <li><a href="#faq">常见问答</a></li>
+          <li><a href="#top">回到顶部</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>联系与投稿</h3>
+        <ul>
+          <li>邮箱：hello@example-java.com</li>
+          <li>工作时间：周一至周五 9:30–18:00</li>
+          <li>地址：杭州市滨江区江南大道研发社区</li>
+          <li><a href="#faq" id="footSubmit">我要投稿</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Java成熟技术观察 · 保留所有权利</span>
+      <span>内容仅供技术交流参考 · 更新于 2026年12月</span>
+    </div>
+  </div>
+</footer>
+
+<button id="toTop" type="button" aria-label="回到顶部">↑</button>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="modal-mask" id="modalMask" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal">
+    <button class="close" type="button" id="modalClose" aria-label="关闭弹窗">×</button>
+    <h3 id="modalTitle">投稿与反馈</h3>
+    <p>欢迎分享你在 Java成熟 框架选型、工程规范或性能优化方面的实践经验。我们会在一周内回复。</p>
+    <form id="modalForm">
+      <label for="mName">称呼</label>
+      <input id="mName" name="name" type="text" placeholder="如何称呼你">
+      <label for="mContact">联系方式</label>
+      <input id="mContact" name="contact" type="text" placeholder="邮箱或微信，方便回信">
+      <label for="mMsg">内容</label>
+      <textarea id="mMsg" name="msg" placeholder="简要描述你的经验或问题"></textarea>
+      <div class="action-row">
+        <button class="btn btn-primary" type="submit">提交</button>
+        <button class="btn btn-ghost" type="button" id="modalCancel">取消</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* Toast */
+  var toastEl = document.getElementById('toast');
+  var toastTimer = null;
+  function toast(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove('show'); }, 2200);
+  }
+
+  /* Mobile nav */
+  var menuToggle = document.getElementById('menuToggle');
+  var mainNav = document.getElementById('mainNav');
+  menuToggle.addEventListener('click', function(){
+    var open = mainNav.classList.toggle('open');
+    menuToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    menuToggle.textContent = open ? '✕' : '☰';
+  });
+  mainNav.addEventListener('click', function(e){
+    if(e.target.tagName === 'A' && window.innerWidth <= 768){
+      mainNav.classList.remove('open');
+      menuToggle.setAttribute('aria-expanded','false');
+      menuToggle.textContent = '☰';
+    }
+  });
+  window.addEventListener('resize', function(){
+    if(window.innerWidth > 768){
+      mainNav.classList.remove('open');
+      menuToggle.setAttribute('aria-expanded','false');
+      menuToggle.textContent = '☰';
+    }
+  });
+
+  /* Back to top */
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    if(window.scrollY > 480){ toTop.classList.add('show'); }
+    else{ toTop.classList.remove('show'); }
+  }, {passive:true});
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+
+  /* Like */
+  document.querySelectorAll('[data-like]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var countEl = btn.querySelector('.count');
+      var n = parseInt(countEl.textContent, 10) || 0;
+      var on = btn.getAttribute('data-on') === 'true';
+      if(on){
+        btn.setAttribute('data-on','false');
+        btn.setAttribute('aria-pressed','false');
+        countEl.textContent = n - 1;
+        toast('已取消点赞');
+      }else{
+        btn.setAttribute('data-on','true');
+        btn.setAttribute('aria-pressed','true');
+        countEl.textContent = n + 1;
+        toast('感谢认可，已记录');
+      }
+    });
+  });
+
+  /* Favorite */
+  document.querySelectorAll('[data-fav]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var on = btn.getAttribute('data-on') === 'true';
+      if(on){
+        btn.setAttribute('data-on','false');
+        btn.setAttribute('aria-pressed','false');
+        btn.textContent = '☆ 收藏此表';
+        toast('已取消收藏');
+      }else{
+        btn.setAttribute('data-on','true');
+        btn.setAttribute('aria-pressed','true');
+        btn.textContent = '★ 已收藏';
+        toast('已加入收藏');
+      }
+    });
+  });
+
+  /* Copy link */
+  function copyText(text, successMsg){
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){ toast(successMsg); }, function(){ toast('复制失败，请手动复制'); });
+    }else{
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.left = '-9999px';
+      document.body.appendChild(ta);
+      ta.select();
+      try{ document.execCommand('copy'); toast(successMsg); }
+      catch(e){ toast('复制失败，请手动复制'); }
+      document.body.removeChild(ta);
+    }
+  }
+  document.querySelectorAll('[data-copy]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var id = btn.getAttribute('data-copy');
+      copyText(location.origin + location.pathname + '#' + id, '链接已复制到剪贴板');
+    });
+  });
+
+  /* Filter + search */
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
+  var cards = Array.prototype.slice.call(document.querySelectorAll('.scene-card'));
+  var caseSearch = document.getElementById('caseSearch');
+  var resultNote = document.getElementById('resultNote');
+  var caseEmpty = document.getElementById('caseEmpty');
+  var activeTag = '全部';
+
+  function applyFilter(){
+    var kw = caseSearch.value.trim().toLowerCase();
+    var visible = 0;
+    cards.forEach(function(card){
+      var tags = card.getAttribute('data-tags') || '';
+      var text = card.textContent.toLowerCase();
+      var tagMatch = (activeTag === '全部') || tags.indexOf(activeTag) > -1;
+      var kwMatch = kw === '' || text.indexOf(kw) > -1 || tags.toLowerCase().indexOf(kw) > -1;
+      var show = tagMatch && kwMatch;
+      card.style.display = show ? '' : 'none';
+      if(show){ visible++; }
+    });
+    caseEmpty.style.display = visible === 0 ? 'block' : 'none';
+    var label = activeTag === '全部' ? '全部' : '「' + activeTag + '」';
+    resultNote.textContent = '共 ' + cards.length + ' 个场景，当前筛选' + label + (kw ? '，关键词「' + caseSearch.value.trim() + '」' : '') + '，显示 ' + visible + ' 个。';
+  }
+
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.setAttribute('aria-pressed','false'); });
+      chip.setAttribute('aria-pressed','true');
+      activeTag = chip.getAttribute('data-tag');
+      applyFilter();
+    });
+  });
+  caseSearch.addEventListener('input', applyFilter);
+  document.getElementById('resetCase').addEventListener('click', function(){
+    caseSearch.value = '';
+    activeTag = '全部';
+    chips.forEach(function(c){
+      c.setAttribute('aria-pressed', c.getAttribute('data-tag') === '全部' ? 'true' : 'false');
+    });
+    applyFilter();
+    toast('已重置筛选');
+  });
+
+  /* Modal */
+  var mask = document.getElementById('modalMask');
+  var modalTitle = document.getElementById('modalTitle');
+  var modalForm = document.getElementById('modalForm');
+  var lastFocus = null;
+
+  function openModal(title){
+    lastFocus = document.activeElement;
+    modalTitle.textContent = title || '投稿与反馈';
+    mask.classList.add('show');
+    setTimeout(function(){ document.getElementById('mName').focus(); }, 60);
+  }
+  function closeModal(){
+    mask.classList.remove('show');
+    if(lastFocus){ lastFocus.focus(); }
+  }
+  document.getElementById('submitBtn').addEventListener('click', function(){ openModal('投稿入口'); });
+  document.getElementById('submitBtn2').addEventListener('click', function(){ openModal('补充问题'); });
+  document.getElementById('footSubmit').addEventListener('click', function(e){ e.preventDefault(); openModal('我要投稿'); });
+  document.getElementById('reportBtn').addEventListener('click', function(){ openModal('内容反馈'); });
+  document.getElementById('modalClose').addEventListener('click', closeModal);
+  document.getElementById('modalCancel').addEventListener('click', closeModal);
+  mask.addEventListener('click', function(e){ if(e.target === mask){ closeModal(); } });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape' && mask.classList.contains('show')){ closeModal(); }
+  });
+  modalForm.addEventListener('submit', function(e){
+    e.preventDefault();
+    var name = document.getElementById('mName').value.trim();
+    if(!name){ toast('请先填写称呼'); document.getElementById('mName').focus(); return; }
+    closeModal();
+    modalForm.reset();
+    toast('提交成功，我们会尽快回复');
+  });
+
+  /* Share */
+  document.getElementById('shareBtn').addEventListener('click', function(){
+    var data = { title: 'Java成熟 · 技术生态与工程实践', text: '一页读懂 Java成熟 框架选型与工程实践', url: location.href };
+    if(navigator.share){
+      navigator.share(data).catch(function(){});
+    }else{
+      copyText(location.href, '分享链接已复制');
+    }
+  });
+  document.querySelectorAll('[data-share]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var type = btn.getAttribute('data-share');
+      if(type === 'link'){ copyText(location.href, '页面链接已复制'); }
+      else{ toast('已生成分享提示，可粘贴到对应平台'); }
+    });
+  });
+
+  /* Subscribe */
+  document.getElementById('subscribeBtn').addEventListener('click', function(){
+    toast('订阅信息已记录，感谢关注');
+  });
+
+  applyFilter();
+})();
+</script>
+</body>
+</html>
